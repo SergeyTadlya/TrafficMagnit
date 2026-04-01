@@ -28,7 +28,9 @@ CORS_ALLOW_ALL_ORIGINS = True
 
 
 # Application definition
-LOCAL_APPS = []
+LOCAL_APPS = [
+    'apps.common',
+]
 
 THIRD_PARTY_APPS = [
     'corsheaders',
