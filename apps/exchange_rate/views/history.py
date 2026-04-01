@@ -12,7 +12,8 @@ from ..filters import ExchangeRatesFilter
 @extend_schema_view(
     list=extend_schema(
         tags=['Currencies'],
-        summary='Display a list of exchange rate history for a specific currency over a period',
+        summary='Exchange rate history',
+        description='Returns the history of exchange rates. Filter by currency name, date range, or current status.',
         responses=ExchangeRateSerializer(many=True),
     )
 )
