@@ -30,6 +30,7 @@ CORS_ALLOW_ALL_ORIGINS = True
 # Application definition
 LOCAL_APPS = [
     'apps.common',
+    'apps.exchange_rate',
 ]
 
 THIRD_PARTY_APPS = [
