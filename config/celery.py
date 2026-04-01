@@ -14,4 +14,9 @@ celery_app.config_from_object(obj="django.conf:settings", namespace="CELERY")
 celery_app.autodiscover_tasks()
 
 # Crontab tasks
-celery_app.conf.beat_schedule = {}
+celery_app.conf.beat_schedule = {
+    'cod_payment_status_check': {
+        'task': 'apps.exchange_rate.tasks.exchange_rates_save',
+        'schedule': crontab(minute='*/5')  # every 5 minutes
+    }
+}
