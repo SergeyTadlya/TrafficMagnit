@@ -14,6 +14,7 @@ class ExchangeRatesAdmin(admin.ModelAdmin):
         'created',
         'is_current',
     ]
+    search_fields = ['id']
     list_filter = ['is_current']
     readonly_fields = ['id', 'created', 'modified']
 
