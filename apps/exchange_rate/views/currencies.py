@@ -1,0 +1,39 @@
+from django_filters import rest_framework
+from drf_spectacular.utils import extend_schema_view, extend_schema
+from rest_framework import viewsets
+from rest_framework.permissions import AllowAny
+
+from config.pagination import PaginationWithCurrentPage
+from ..models import Currency
+from ..serializers import CurrencySerializer
+from ..filters import ConsultantsFilter
+
+
+@extend_schema_view(
+    retrieve=extend_schema(exclude=True),
+    list=extend_schema(
+        tags=['Currencies'],
+        summary='Display a list of currencies with their current exchange rates',
+        responses=CurrencySerializer(many=True),
+    ),
+    create=extend_schema(
+        tags=['Currencies'],
+        summary='Create a new currency',
+        request=CurrencySerializer,
+        responses=CurrencySerializer,
+    ),
+    partial_update=extend_schema(
+        tags=['Currencies'],
+        summary='Update data in the specified currency by UUID',
+        request=CurrencySerializer,
+        responses=CurrencySerializer,
+    )
+)
+class CurrencyViewSet(viewsets.ModelViewSet):
+    queryset = Currency.objects.all()
+    serializer_class = CurrencySerializer
+    filter_backends = [rest_framework.DjangoFilterBackend]
+    filterset_class = ConsultantsFilter
+    permission_classes = [AllowAny]
+    pagination_class = PaginationWithCurrentPage
+    http_method_names = ['get', 'post', 'patch']
