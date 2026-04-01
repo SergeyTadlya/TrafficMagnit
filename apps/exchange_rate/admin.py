@@ -15,10 +15,10 @@ class ExchangeRatesAdmin(admin.ModelAdmin):
         'is_current',
     ]
     list_filter = ['is_current']
-    readonly_fields = ['created', 'modified']
+    readonly_fields = ['id', 'created', 'modified']
 
 
 @admin.register(Currency)
 class CurrencyAdmin(admin.ModelAdmin):
     list_display = ['name', 'code']
-    readonly_fields = ['created', 'modified']
+    readonly_fields = ['id', 'created', 'modified']
